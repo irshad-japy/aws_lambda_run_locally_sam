@@ -1,0 +1,30 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "aws-sam",
+        "request": "direct-invoke",
+        "name": "SAM Debug: tgepdfexpressstatementstaging (SQS)",
+        "invokeTarget": {
+          "target": "template",
+          "templatePath": "${workspaceFolder}//template.yml",
+          "logicalId": "tgepdfexpressstatementstaging"
+        },
+        "lambda": {
+          "payload": {
+            "path": "${workspaceFolder}/events/sqs_statement_event.json"
+          },
+          "environmentVariables": {
+            "ENV": "LOCAL",
+            "S3_BUCKET_NAME": "tge-corp-owcc-staging",
+            "AWS_REGION": "ap-southeast-2"
+          }
+        },
+        "sam": {
+          "buildArguments": ["--use-container"],
+          "localArguments": ["--env-vars", "${workspaceFolder}/env.json"]
+        }
+      }
+    ]
+  }
+  

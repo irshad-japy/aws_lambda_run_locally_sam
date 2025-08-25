@@ -1,0 +1,10 @@
+boto3
+botocore
+requests
+numpy
+pandas
+pillow
+reportlab
+PyPDF2
+awslambdaric
+debugpy
